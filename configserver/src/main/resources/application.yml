@@ -3,12 +3,15 @@ spring:
     name: configserver
   profiles:
     # "native" = read config files from the classpath/file system instead of a Git repo
-    active: native
+    # active: native
+    active: git
+
   cloud:
     config:
       server:
-        native:
-          search-locations: "classpath:/config"
-
+        # native:
+        #   search-locations: "classpath:/config"
+      git:
+        uri:    
 server:
   port: 8071
